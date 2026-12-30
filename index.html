@@ -494,7 +494,7 @@ function selectVerse(st,v){
 const hasRelic=()=>Store.get('relics',[]).some(r=>r.ref===sel.st.ref&&r.v===sel.v);
 function vlabel(m){const r=sel.e>sel.v;$('#vl').textContent=m||sel.st.ref+':'+vspan()+' · '+(sel.st.shown||sel.st.tr)+(r?' · relic and compare: one verse':'');$('#vr').textContent=!r&&hasRelic()?'Unmint':'Mint relic';$('#vr').disabled=r;$('#vm').disabled=r}
 const vtext=()=>vrange(sel.st,sel.v,sel.e);
-$$('#vb .dot').forEach(b=>b.onclick=()=>{const hl=Store.get('hl',{}),c=+b.dataset.c,ks=[];for(let q=sel.v;q<=sel.e;q++)ks.push(sel.st.ref+':'+q);if(ks.every(k=>hl[k]===c))ks.forEach(k=>{delete hl[k]});else{ks.forEach(k=>{hl[k]=c});questEvent('hl')}Store.set('hl',hl);decorate(main,sel.st.ref)});
+$$('#vb .dot').forEach(b=>b.onclick=()=>{const hl=Store.get('hl',{}),c=+b.dataset.c,ks=[];for(let q=sel.v;q<=sel.e;q++)ks.push(sel.st.ref+':'+q);if(ks.every(k=>hl[k]===c))ks.forEach(k=>{delete hl[k]});else ks.forEach(k=>{hl[k]=c});Store.set('hl',hl);questEvent('hl');decorate(main,sel.st.ref)});
 $('#vx').onclick=closeVerse;
 $('#vr').onclick=()=>{if(sel.e>sel.v)return;const R=Store.get('relics',[]),i=R.findIndex(r=>r.ref===sel.st.ref&&r.v===sel.v);if(i>=0)R.splice(i,1);else R.unshift({ref:sel.st.ref,v:sel.v,tr:sel.st.shown||sel.st.tr,t:vtext(),d:fmt(new Date())});Store.set('relics',R);if(i<0)questEvent('relic');vlabel(i>=0?'Relic removed':'Relic minted ✦')};
 $('#vc').onclick=()=>{

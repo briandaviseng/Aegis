@@ -1,6 +1,6 @@
 /* Aegis service worker — keeps the app opening offline.
    Bump VERSION whenever you ship a new index.html; older "aegis-*" caches are removed on activate. */
-const VERSION = 'v29';
+const VERSION = 'v30';
 const CACHE = 'aegis-' + VERSION;
 const SHELL = [
   './', './index.html', './manifest.json',
